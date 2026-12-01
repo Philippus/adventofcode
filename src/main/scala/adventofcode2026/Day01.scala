@@ -5,10 +5,10 @@ import scala.util.Using
 
 object Day01:
   def threeMostCommonIds(values: Seq[Long]): Long =
-    values.groupBy(x => x).toSeq.sortBy(_._2.length).takeRight(3).map(_._1).product
+    values.groupBy(identity).toSeq.sortBy(_._2.length).takeRight(3).map(_._1).product
 
   def threeLeastCommonIds(values: Seq[Long]): Long =
-    values.groupBy(x => x).toSeq.sortBy(_._2.length).take(3).map(_._1).product
+    values.groupBy(identity).toSeq.sortBy(_._2.length).take(3).map(_._1).product
 
   def importLines(): Seq[Long] =
     Using.resource(Source.fromResource("2026/day01input.txt")): source =>
