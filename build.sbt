@@ -13,6 +13,8 @@ developers := List(
 
 scalaVersion := "3.10.1"
 
+scalacOptions += "--deprecation"
+
 mainClass.withRank(KeyRanks.Invisible) := Some("adventofcode2024.day1.Day1")
 
 libraryDependencies ++= Seq(
