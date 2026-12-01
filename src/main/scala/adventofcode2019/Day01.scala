@@ -5,8 +5,7 @@ import scala.io.Source
 import scala.util.Using
 
 object Day01:
-  def fuelRequired(mass: Int): Int =
-    ((mass.toDouble / 3.toDouble).floor - 2.0D).toInt
+  def fuelRequired(mass: Int): Int = ((mass.toDouble / 3.toDouble).floor - 2.0D).toInt
 
   def fuelRequiredIncludingFuel(mass: Int): Int =
     @tailrec

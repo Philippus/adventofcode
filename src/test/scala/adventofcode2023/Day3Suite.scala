@@ -16,20 +16,20 @@ class Day3Suite extends FunSuite:
 
   test("finds symbols and adjacent numbers in a file"):
     val symbols = Using.resource(Source.fromResource("day3sampleinput.txt")): source =>
-      val lines   = source.getLines
+      val lines   = source.getLines()
       var y       = 0
       var symbols = Seq.empty[Pos]
       while (lines.hasNext)
-        symbols = symbols ++ findSymbols(lines.next, y)
+        symbols = symbols ++ findSymbols(lines.next(), y)
         y += 1
       symbols
 
     val numbers = Using.resource(Source.fromResource("day3sampleinput.txt")): source =>
-      val lines   = source.getLines
+      val lines   = source.getLines()
       var y       = 0
       var numbers = Seq.empty[Number]
       while (lines.hasNext)
-        numbers = numbers ++ findNumbers(lines.next, y)
+        numbers = numbers ++ findNumbers(lines.next(), y)
         y += 1
       numbers
 

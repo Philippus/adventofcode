@@ -45,11 +45,11 @@ object Day13:
     Using.resource(Source.fromResource(s"2020/${this.getClass.getSimpleName.toLowerCase.replace("$", "")}input.txt")):
       source =>
         val list = source.getLines().toList
-        list.last.split(',').zipWithIndex.filterNot(_._1 == ("x")).map(x => (x._1.toLong, x._2.toLong))
+        list.last.split(',').toIndexedSeq.zipWithIndex.filterNot(_._1 == ("x")).map(x => (x._1.toLong, x._2.toLong))
 
   def importLines(): (Long, Seq[Int]) =
     Using.resource(Source.fromResource(s"2020/${this.getClass.getSimpleName.toLowerCase.replace("$", "")}input.txt")):
       source =>
         val list = source.getLines().toList
-        (list.head.toLong, list.last.split(',').filterNot(_.==("x")).map(_.toInt))
+        (list.head.toLong, list.last.split(',').toIndexedSeq.filterNot(_.==("x")).map(_.toInt))
 end Day13

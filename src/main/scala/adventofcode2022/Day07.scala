@@ -1,9 +1,8 @@
 package adventofcode2022
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
-
 import adventofcode2022.Day07.FileOrDir.*
 
 object Day07:
@@ -47,6 +46,7 @@ object Day07:
     loop(commands, Root, Seq.empty[FileOrDir])
 
   def sumSizeOfDirectoriesOfMax100000(acc: Seq[FileOrDir]): Long =
+    @nowarn
     def sizeOfDir(dir: Dir): Long =
       acc.filter(_.getParent == dir).map {
         case f @ File(_, fileSize, _) =>
@@ -60,6 +60,7 @@ object Day07:
     .sum
 
   def sizeOfDirectoryToDelete(acc: Seq[FileOrDir]): Long =
+    @nowarn
     def sizeOfDir(dir: FileOrDir): Long =
       acc.filter(_.getParent == dir).map:
         case f @ File(_, fileSize, _) =>

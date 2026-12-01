@@ -1,6 +1,6 @@
 package adventofcode2016
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 object Day01:
@@ -8,6 +8,7 @@ object Day01:
 
   case class Location(latitude: Int, longitude: Int)
 
+  @nowarn
   def rose(facing: Char, direction: Char): Char =
     (facing, direction) match
       case ('N', 'R') => 'E'
@@ -85,7 +86,7 @@ object Day01:
     loop(instructions, 'N', 0, 0, 0, 0, Seq.empty[Location])
 
   def handlLine(s: String): Seq[Instruction] =
-    s.split(", ").map(s => Instruction(s.head, s.tail.toInt))
+    s.split(", ").toIndexedSeq.map(s => Instruction(s.head, s.tail.toInt))
 
   def readInputfile(): Seq[String] =
     Using.resource(Source.fromResource("2016/day01input.txt")): source =>

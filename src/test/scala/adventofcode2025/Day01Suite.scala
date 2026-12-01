@@ -11,7 +11,7 @@ class Day01Suite extends FunSuite:
     assertEquals(dialAtZero(importSampleLines()), 3)
 
   test("calculates dial pointing to zero for the input"):
-      assertEquals(dialAtZero(importLines()), 1105)
+    assertEquals(dialAtZero(importLines()), 1105)
 
   test("calculates any click pointing to zero for the sample"):
     assertEquals(clicks(importSampleLines()), 6)
@@ -22,6 +22,6 @@ class Day01Suite extends FunSuite:
   def importSampleLines(): Seq[Int] =
     Using.resource(Source.fromResource("2025/day01sampleinput.txt")): source =>
       source.getLines().toSeq.map:
-        case s"L$n" => n.toInt * - 1
+        case s"L$n" => n.toInt * -1
         case s"R$n" => n.toInt
 end Day01Suite

@@ -11,7 +11,7 @@ object Day14:
       if step == steps then
         polymer
       else
-        val newPolymer = polymer.sliding(2).map(pair => pair.head + rules(pair)).mkString + polymer.last
+        val newPolymer = polymer.sliding(2).map(pair => pair.head +: rules(pair)).mkString + polymer.last
         loop(newPolymer, step + 1)
     loop(polymer, 0)
 

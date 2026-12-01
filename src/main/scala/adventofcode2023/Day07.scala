@@ -109,13 +109,13 @@ object Day07:
 
   def readDocument =
     Using.resource(Source.fromResource("2023/day07input.txt")): source =>
-      val handsAndBids = source.getLines.toSeq.map(l => readLine(l, false))
+      val handsAndBids = source.getLines().toSeq.map(l => readLine(l, false))
       val withIndex    = handsAndBids.sortBy(_._1).zipWithIndex
       withIndex.map(e => e._1._2 * (e._2 + 1)).sum
 
   def readDocumentPartTwo =
     Using.resource(Source.fromResource("2023/day07input.txt")): source =>
-      val handsAndBids = source.getLines.toSeq.map(l => readLine(l, true))
+      val handsAndBids = source.getLines().toSeq.map(l => readLine(l, true))
       val withIndex    = handsAndBids.sortBy(_._1).zipWithIndex
       withIndex.map(e => e._1._2 * (e._2 + 1)).sum
 end Day07

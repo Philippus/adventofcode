@@ -34,6 +34,6 @@ object Day4:
         calculateNumberOfCardsForDocumentHelper(input.tail ++ copies, lines, acc + 1)
 
     Using.resource(Source.fromResource("day4input.txt")): source =>
-      val lines = source.getLines.toSeq
+      val lines = source.getLines().toSeq
       calculateNumberOfCardsForDocumentHelper(Range.inclusive(1, lines.length), lines, 0)
 end Day4

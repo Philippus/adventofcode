@@ -8,7 +8,7 @@ import munit.FunSuite
 
 class Day09Suite extends FunSuite:
   test("draws visited positions"):
-    val motions = importSampleLines()
+    val motions      = importSampleLines()
     simulateMotions(motions, 2, true)
     val otherMotions = "R 5\nU 8\nL 8\nD 3\nR 17\nD 10\nL 25\nU 20".split('\n').toList
     simulateMotions(otherMotions, 10, true)

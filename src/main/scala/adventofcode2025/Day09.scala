@@ -5,8 +5,7 @@ import scala.util.Using
 
 object Day09:
   case class Pos(x: Int, y: Int):
-    def area(otherPos: Pos): Long =
-      (math.abs(x - otherPos.x).toLong + 1) * (math.abs(y - otherPos.y).toLong + 1)
+    def area(otherPos: Pos): Long = (math.abs(x - otherPos.x).toLong + 1) * (math.abs(y - otherPos.y).toLong + 1)
 
   def largestSquare(positions: List[Pos]): Long =
     positions.combinations(2).map: combo =>
@@ -30,10 +29,11 @@ object Day09:
       edge._1.y,
       edge._2.y
     )) ||
-      (edge._2.y == edge._2.y && point.y == edge._1.y && point.x >= math.min(edge._1.x, edge._2.x) && point.x <= math.max(
-        edge._1.x,
-        edge._2.x
-      ))
+      (edge._2.y == edge._2.y && point.y == edge._1.y && point.x >= math.min(edge._1.x, edge._2.x) &&
+        point.x <= math.max(
+          edge._1.x,
+          edge._2.x
+        ))
 
   def verifyOtherCorners(edges: List[(Pos, Pos)], combo: List[Pos]): Boolean =
     (edges.exists(edge => onBorder(Pos(combo.head.x, combo.last.y), edge)) ||
@@ -55,8 +55,9 @@ object Day09:
         scala.util.Random.between(math.min(combo.head.x, combo.last.x), math.max(combo.head.x, combo.last.x) + 1)
       val randomY =
         scala.util.Random.between(math.min(combo.head.y, combo.last.y), math.max(combo.head.y, combo.last.y) + 1)
-      valid = valid && (edges.exists(edge => onBorder(Pos(randomX, randomY), edge)) ||
-        edges.map(edge => edgeCrossing(Pos(randomX, randomY), edge)).sum % 2 == 1)
+      valid = valid &&
+        (edges.exists(edge => onBorder(Pos(randomX, randomY), edge)) ||
+          edges.map(edge => edgeCrossing(Pos(randomX, randomY), edge)).sum % 2 == 1)
     valid
 
   def verifyCombo(edges: List[(Pos, Pos)], combo: List[Pos]): Boolean =

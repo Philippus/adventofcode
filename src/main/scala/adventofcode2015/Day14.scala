@@ -19,8 +19,8 @@ object Day14:
       if currentTime == timelimit then
         scores.map(score => score._2).max
       else
-        val x                                              = reindeer.map(reindeer => (reindeer, traveled(reindeer, currentTime + 1)))
-        val leadReindeer                                   = x.groupBy(_._2).toSeq.sortBy(-_._1).map(_._2).head.map(_._1)
+        val x                                               = reindeer.map(reindeer => (reindeer, traveled(reindeer, currentTime + 1)))
+        val leadReindeer                                    = x.groupBy(_._2).toSeq.sortBy(-_._1).map(_._2).head.map(_._1)
         val newScoresForLeadReindeers: Seq[(Reindeer, Int)] = leadReindeer.map(leadReindeer =>
           scores
             .find(_._1 == leadReindeer)

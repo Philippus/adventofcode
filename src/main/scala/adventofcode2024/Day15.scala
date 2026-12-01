@@ -1,6 +1,6 @@
 package adventofcode2024
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -18,6 +18,7 @@ object Day15:
     .mkString
 
   @tailrec
+  @nowarn
   def isBlocked(direction: Char, things: Map[(Int, Int), Char], x: Int, y: Int): Boolean =
     direction match
       case '<' =>
@@ -41,6 +42,7 @@ object Day15:
           case Some('.') => false
           case Some('O') => isBlocked(direction, things, x, y + 1)
 
+  @nowarn
   def isBlockedPart2(direction: Char, things: Map[(Int, Int), Char], x: Int, y: Int): Boolean =
     direction match
       case '<' =>
@@ -76,6 +78,7 @@ object Day15:
             isBlockedPart2(direction, things, x, y + 1) || isBlockedPart2(direction, things, x - 1, y + 1)
           case None      => false
 
+  @nowarn
   def moveThing(direction: Char, things: Map[(Int, Int), Char], x: Int, y: Int): Map[(Int, Int), Char] =
     val thing = things.get((x, y))
     direction match
@@ -104,6 +107,7 @@ object Day15:
           case Some('O') =>
             moveThing(direction, things, x, y + 1).removed((x, y + 1)) + ((x, y + 1) -> thing.get) + ((x, y) -> '.')
 
+  @nowarn
   def moveThingPart2(direction: Char, things: Map[(Int, Int), Char], x: Int, y: Int): Map[(Int, Int), Char] =
     val thing = things.get((x, y))
     direction match
@@ -131,16 +135,18 @@ object Day15:
           case Some('.') => things.removed((x, y - 1)).removed((x, y)) + ((x, y - 1) -> thing.get) + ((x, y) -> '.')
           case Some('[') =>
             val newThings = moveThingPart2(direction, things, x, y - 1).removed((x, y - 1))
-            moveThingPart2(direction, newThings, x + 1, y - 1).removed((x + 1, y - 1)) + ((x, y - 1) -> thing.get) + ((
-              x,
-              y
-            )                                                                                        -> '.')
+            moveThingPart2(direction, newThings, x + 1, y - 1).removed((x + 1, y - 1)) + ((x, y - 1) -> thing.get) +
+              ((
+                x,
+                y
+              )                                                                                      -> '.')
           case Some(']') =>
             val newThings = moveThingPart2(direction, things, x, y - 1).removed((x, y - 1))
-            moveThingPart2(direction, newThings, x - 1, y - 1).removed((x - 1, y - 1)) + ((x, y - 1) -> thing.get) + ((
-              x,
-              y
-            )                                                                                        -> '.')
+            moveThingPart2(direction, newThings, x - 1, y - 1).removed((x - 1, y - 1)) + ((x, y - 1) -> thing.get) +
+              ((
+                x,
+                y
+              )                                                                                      -> '.')
           case None      => things.removed((x, y - 1)).removed((x, y)) + ((x, y - 1) -> thing.get) + ((x, y) -> '.')
       case 'v' =>
         things.get((x, y + 1)) match
@@ -148,16 +154,18 @@ object Day15:
           case Some('.') => things.removed((x, y + 1)).removed((x, y)) + ((x, y + 1) -> thing.get) + ((x, y) -> '.')
           case Some('[') =>
             val newThings = moveThingPart2(direction, things, x, y + 1).removed((x, y + 1))
-            moveThingPart2(direction, newThings, x + 1, y + 1).removed((x + 1, y + 1)) + ((x, y + 1) -> thing.get) + ((
-              x,
-              y
-            )                                                                                        -> '.')
+            moveThingPart2(direction, newThings, x + 1, y + 1).removed((x + 1, y + 1)) + ((x, y + 1) -> thing.get) +
+              ((
+                x,
+                y
+              )                                                                                      -> '.')
           case Some(']') =>
             val newThings = moveThingPart2(direction, things, x, y + 1).removed((x, y + 1))
-            moveThingPart2(direction, newThings, x - 1, y + 1).removed((x - 1, y + 1)) + ((x, y + 1) -> thing.get) + ((
-              x,
-              y
-            )                                                                                        -> '.')
+            moveThingPart2(direction, newThings, x - 1, y + 1).removed((x - 1, y + 1)) + ((x, y + 1) -> thing.get) +
+              ((
+                x,
+                y
+              )                                                                                      -> '.')
           case None      => things.removed((x, y + 1)).removed((x, y)) + ((x, y + 1) -> thing.get) + ((x, y) -> '.')
 
   @tailrec

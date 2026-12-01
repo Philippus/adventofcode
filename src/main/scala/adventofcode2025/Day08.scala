@@ -1,6 +1,6 @@
 package adventofcode2025
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -16,7 +16,8 @@ object Day08:
 
   def connectBoxes(boxes: List[JunctionBox], connections: Int): Int =
     @tailrec
-    def loop(pairsToConnect: List[List[JunctionBox]], circuits: List[List[JunctionBox]]): Int =
+    @nowarn
+    def loop(pairsToConnect: List[List[JunctionBox]], circuits: List[List[JunctionBox]]): Int = {
       pairsToConnect match
         case Nil                       =>
           circuits.map(_.size).sorted.takeRight(3).product
@@ -24,6 +25,7 @@ object Day08:
           val (toMergeCircuits, otherCircuits) = circuits
             .partition(circuit => circuit.contains(box1) || circuit.contains(box2))
           loop(tl, otherCircuits :+ toMergeCircuits.flatten)
+    }
 
     val pairsToConnect =
       boxes.combinations(2).toList.sortBy(pair => euclidianDistance(pair.head, pair.last)).take(connections)

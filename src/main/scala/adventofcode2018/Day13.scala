@@ -1,5 +1,6 @@
 package adventofcode2018
 
+import scala.annotation.nowarn
 import scala.io.Source
 import scala.util.Using
 
@@ -11,6 +12,7 @@ object Day13:
     def west: Pos  = Pos(x - 1, y)
   end Pos
 
+  @nowarn
   def moveCarts(
       map: collection.immutable.Map[Pos, Char],
       carts: Vector[((Pos, Char), Int)],

@@ -1,6 +1,6 @@
 package adventofcode2018
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.collection.mutable
 import scala.io.Source
 import scala.util.Using
@@ -36,6 +36,7 @@ object Day18:
       p.x >= 0 && p.x <= map.maxBy(_._1.x)._1.x && p.y >= 0 && p.y <= map.maxBy(_._1.y)._1.y
 
     @tailrec
+    @nowarn
     def loop(map: Map[Pos, Char], minute: Int): Map[Pos, Char] =
       if minutes == minute then
         map
@@ -46,9 +47,8 @@ object Day18:
           case (p, c) if c == '|' =>
             if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 3 then (p, '#') else (p, c)
           case (p, c) if c == '#' =>
-            if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 1 && p.adjacent.filter(withinBounds).count(
-                p => map(p) == '|'
-              ) >= 1
+            if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 1 &&
+              p.adjacent.filter(withinBounds).count(p => map(p) == '|') >= 1
             then (p, '#')
             else (p, '.')
         loop(newMap, minute + 1)
@@ -64,6 +64,7 @@ object Day18:
       p.x >= 0 && p.x <= map.maxBy(_._1.x)._1.x && p.y >= 0 && p.y <= map.maxBy(_._1.y)._1.y
 
     @tailrec
+    @nowarn
     def loop(map: Map[Pos, Char], minute: Int, seen: Vector[Int]): Int =
       if seen.size >= 20 && seen.dropRight(10).containsSlice(seen.takeRight(10)) then
         seen.indexOfSlice(seen.takeRight(10)) - 1
@@ -74,9 +75,8 @@ object Day18:
           case (p, c) if c == '|' =>
             if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 3 then (p, '#') else (p, c)
           case (p, c) if c == '#' =>
-            if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 1 && p.adjacent.filter(withinBounds).count(
-                p => map(p) == '|'
-              ) >= 1
+            if p.adjacent.filter(withinBounds).count(p => map(p) == '#') >= 1 &&
+              p.adjacent.filter(withinBounds).count(p => map(p) == '|') >= 1
             then (p, '#')
             else (p, '.')
         loop(newMap, minute + 1, seen :+ (newMap.count(_._2 == '|') * newMap.count(_._2 == '#')))

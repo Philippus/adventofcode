@@ -3,8 +3,7 @@ package adventofcode2015
 object Day25:
   val startCode: BigInt = 20151125L
 
-  def determineNextCode(previousCode: BigInt): BigInt =
-    (previousCode * 252533L) % 33554393
+  def determineNextCode(previousCode: BigInt): BigInt = (previousCode * 252533L) % 33554393
 
   def findCodeByRowAndColumn(targetRow: Int, targetColumn: Int): BigInt =
     def loop(row: Int, column: Int, currentCode: BigInt): BigInt =

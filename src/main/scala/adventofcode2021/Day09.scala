@@ -42,7 +42,7 @@ object Day09:
 
     (lowPoints.map: lowPoint =>
       sizeOfBasin(heightMap, lowPoint))
-    .sorted.takeRight(3).product
+      .sorted.takeRight(3).product
 
   def findSumOfRiskLevels(heightMap: Vector[Vector[Int]]): Int =
     (for

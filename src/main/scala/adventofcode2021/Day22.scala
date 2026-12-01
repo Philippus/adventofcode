@@ -11,8 +11,9 @@ object Day22:
 
     for
       rebootStep <- rebootSteps
-      if rebootStep.xRange._1 >= -50 && rebootStep.xRange._2 <= 50 && rebootStep.yRange._1 >= -50 && rebootStep.yRange
-        ._2 <= 50 && rebootStep.zRange._1 >= -50 && rebootStep.zRange._2 <= 50
+      if rebootStep.xRange._1 >= -50 && rebootStep.xRange._2 <= 50 && rebootStep.yRange._1 >= -50 &&
+        rebootStep.yRange
+          ._2 <= 50 && rebootStep.zRange._1 >= -50 && rebootStep.zRange._2 <= 50
       x          <- rebootStep.xRange._1.to(rebootStep.xRange._2)
       y          <- rebootStep.yRange._1.to(rebootStep.yRange._2)
       z          <- rebootStep.zRange._1.to(rebootStep.zRange._2)

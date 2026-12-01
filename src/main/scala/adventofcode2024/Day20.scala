@@ -1,5 +1,6 @@
 package adventofcode2024
 
+import scala.annotation.nowarn
 import scala.collection.mutable
 import scala.io.Source
 import scala.util.Using
@@ -12,6 +13,7 @@ object Day20:
     def left: Pos  = Pos(x - 1, y)
   end Pos
 
+  @nowarn
   def picosecondsTroughRacetrack(racetrack: Map[Pos, Char], cheatStart: Pos, cheatEnd: Pos): Long =
     val unvisited: mutable.Map[Pos, Long] = racetrack.filterNot(_._2 == '#').map:
       case (pos, '.') => pos -> Long.MaxValue

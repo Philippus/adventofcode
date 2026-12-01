@@ -55,9 +55,10 @@ object Day15:
     (for
       (box, i) <- boxes.zipWithIndex
       if box.lenses.nonEmpty
-    yield (i + 1) * (box.lenses.zipWithIndex.map:
-      case (lens, j) => (j + 1) * lens.focalLength
-    ).sum).sum
+    yield (i + 1) *
+      (box.lenses.zipWithIndex.map:
+        case (lens, j) => (j + 1) * lens.focalLength
+      ).sum).sum
 
   def importLines(): String =
     Using.resource(Source.fromResource(s"2023/${this.getClass.getSimpleName.toLowerCase.replace("$", "")}input.txt")):

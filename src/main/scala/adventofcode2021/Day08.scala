@@ -8,7 +8,7 @@ object Day08:
     s.map(_.count(x => Seq(2, 3, 4, 7).contains(x.length))).sum
 
   def handleLine(s: String): Seq[String] =
-    s.split('|').last.trim.split(' ')
+    s.split('|').last.trim.split(' ').toIndexedSeq
 
   def determineNumbers(patterns: Seq[String]) =
     val eight = patterns.find(_.length == 7).get

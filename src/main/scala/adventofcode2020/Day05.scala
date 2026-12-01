@@ -36,7 +36,7 @@ object Day05:
     determineRow(s) * 8 + determineColumn(s)
 
   def findMySeatId(seatIds: Seq[Int]): Int =
-    seatIds.sorted.sliding(2).filter(seatIds => seatIds.last - seatIds.head == 2).min.head + 1
+    seatIds.sorted.sliding(2).filter(seatIds => seatIds.last - seatIds.head == 2).map(_.head).min + 1
 
   def readInputFile(): Seq[String] =
     Using.resource(Source.fromResource("2020/day05input.txt")): source =>

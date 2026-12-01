@@ -22,9 +22,10 @@ object Day22:
   def drawGrid(nodes: Seq[Node]): String =
     createGrid(nodes.maxBy(_.x).x + 1, nodes.maxBy(_.y).y + 1).map:
       case (x, y) => (if x == 0 then "\n" else "") + {
-        val usePerc = nodes.find(node => node.x == x && node.y == y).get.usePerc
-        if (x, y) == (nodes.maxBy(_.x).x, 0) then 'G' else if usePerc == 0 then '_' else if usePerc > 90 then '#' else '.'
-      }
+          val usePerc = nodes.find(node => node.x == x && node.y == y).get.usePerc
+          if (x, y) == (nodes.maxBy(_.x).x, 0) then 'G'
+          else if usePerc == 0 then '_' else if usePerc > 90 then '#' else '.'
+        }
     .mkString
 
   def parseLine(line: String): Node =

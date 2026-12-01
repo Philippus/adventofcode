@@ -64,7 +64,8 @@ object ShortestPath {
       distTo(sourceV) = 0.0
       val sourceDist                            = (sourceV, distTo(sourceV))
       val sortByWeight: Ordering[(Int, Double)] = (a, b) => a._2.compareTo(b._2)
-      val queue                                 = mutable.PriorityQueue[(Int, Double)](sourceDist)(sortByWeight)
+      given Ordering[(Int, Double)]             = sortByWeight.reverse
+      val queue                                 = mutable.PriorityQueue[(Int, Double)](sourceDist)
 
       while (queue.nonEmpty) {
         val (minDestV, _) = queue.dequeue()

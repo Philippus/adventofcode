@@ -1,6 +1,6 @@
 package adventofcode2019
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -66,6 +66,7 @@ object Day07:
       case s"${modes}99" =>
         output
 
+  @nowarn
   def maxThrusterSignal(program: List[Int]): Int =
     val sequences = List(0, 1, 2, 3, 4).permutations
     sequences.map:

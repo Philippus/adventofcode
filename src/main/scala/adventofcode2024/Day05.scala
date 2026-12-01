@@ -36,15 +36,15 @@ object Day05:
   def addUpMiddlePageNumbersForValidUpdates(lines: Seq[String]): Int =
     val (rules, updates) = separateSections(lines)
     val valids           = updates.filter(update =>
-      isCorrectlyOrdered(update.split(","), rules)
+      isCorrectlyOrdered(update.split(",").toIndexedSeq, rules)
     )
     addUpMiddlePageNumbers(valids)
 
   def addUpMiddlePageNumbersOfInvalidUpdates(lines: Seq[String]): Int =
     val (rules, updates)  = separateSections(lines)
     val correctedInvalids = updates.filter(update =>
-      !isCorrectlyOrdered(update.split(","), rules)
-    ).map(invalid => correctlyOrder(invalid.split(','), rules).mkString(","))
+      !isCorrectlyOrdered(update.split(",").toIndexedSeq, rules)
+    ).map(invalid => correctlyOrder(invalid.split(',').toIndexedSeq, rules).mkString(","))
     addUpMiddlePageNumbers(correctedInvalids)
 
   def importLines(): Seq[String] =

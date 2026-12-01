@@ -4,10 +4,9 @@ import scala.io.Source
 import scala.util.Using
 
 object Day03:
-  def isValidTriangle(ints: Array[Int]): Boolean =
-    (ints(0) + ints(1) > ints(2)) &&
-      (ints(1) + ints(2) > ints(0)) &&
-      (ints(0) + ints(2) > ints(1))
+  def isValidTriangle(ints: Array[Int]): Boolean = (ints(0) + ints(1) > ints(2)) &&
+    (ints(1) + ints(2) > ints(0)) &&
+    (ints(0) + ints(2) > ints(1))
 
   def validTrianglesInGroup(group: Seq[Array[Int]]): Seq[Boolean] =
     Seq(

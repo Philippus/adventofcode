@@ -7,9 +7,9 @@ object Day04:
   def countAdjacentRolls(grid: Array[Array[Char]], pos: (x: Int, y: Int)): Int =
     val adjacentRolls =
       for
-        cy       <- pos.y - 1 to pos.y + 1
-        cx       <- pos.x - 1 to pos.x + 1
-        if (cx, cy) != (pos.x, pos.y) // exclude given position
+        cy <- pos.y - 1 to pos.y + 1
+        cx <- pos.x - 1 to pos.x + 1
+        if (cx, cy) != (pos.x, pos.y)                                     // exclude given position
         if cy >= 0 && cy < grid.length && cx >= 0 && cx < grid(cy).length // exclude out of bounds positions
         candidate = grid(cy)(cx)
         if candidate == '@' || candidate == 'x'

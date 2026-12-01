@@ -10,8 +10,9 @@ object Day03:
     input match {
       case "" => acc
       case s"mul(${a},${b})$rest"
-          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 && b
-            .length >= 0 =>
+          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 &&
+            b
+              .length >= 0 =>
         addUpMultiplications(rest, (a.toLong * b.toLong) + acc)
       case _  =>
         addUpMultiplications(input.tail, acc)
@@ -24,12 +25,14 @@ object Day03:
       case s"do()$rest"    => addUpEnabledMultiplications(rest, acc, true)
       case s"don't()$rest" => addUpEnabledMultiplications(rest, acc, false)
       case s"mul(${a},${b})$rest"
-          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 && b
-            .length >= 0 && enabled =>
+          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 &&
+            b
+              .length >= 0 && enabled =>
         addUpEnabledMultiplications(rest, (a.toLong * b.toLong) + acc, enabled)
       case s"mul(${a},${b})$rest"
-          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 && b
-            .length >= 0 =>
+          if a.forall(_.isDigit) && b.forall(_.isDigit) && a.length <= 3 && b.length <= 3 && a.length >= 0 &&
+            b
+              .length >= 0 =>
         addUpEnabledMultiplications(rest, acc, enabled)
       case _               =>
         addUpEnabledMultiplications(line.tail, acc, enabled)

@@ -35,14 +35,14 @@ object Day17:
   def velocityValuesWithinTargetAreaWithHighestYpos(area: Area): Int =
     (for
       velX <- 0.to(area.xMax) // assumes xMin and xMax are positive
-      velY <- -1000.to(1000)
+      velY <- (-1000: Int).to(1000)
       if withinTargetAreaAndHighestYpos(Probe(Pos(0, 0), velX, velY), area)._1
     yield withinTargetAreaAndHighestYpos(Probe(Pos(0, 0), velX, velY), area)._2).max
 
   def velocityValuesWithinTargetArea(area: Area): Int =
     (for
       velX <- 0.to(area.xMax) // assumes xMin and xMax are positive
-      velY <- -1000.to(1000)
+      velY <- (-1000: Int).to(1000)
       if withinTargetAreaAndHighestYpos(Probe(Pos(0, 0), velX, velY), area)._1
     yield withinTargetAreaAndHighestYpos(Probe(Pos(0, 0), velX, velY), area)._2).length
 

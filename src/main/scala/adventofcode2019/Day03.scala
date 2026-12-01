@@ -1,6 +1,6 @@
 package adventofcode2019
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -11,6 +11,7 @@ object Day03:
 
   def intersections(wires: (Seq[(Char, Int)], Seq[(Char, Int)])): Seq[Pos] =
     @tailrec
+    @nowarn
     def loop(wire: Seq[(Char, Int)], pos: Pos, acc: Seq[Pos]): Seq[Pos] =
       if wire.isEmpty then
         acc
@@ -43,6 +44,7 @@ object Day03:
 
   def stepsToPos(wire: Seq[(Char, Int)], target: Pos): Int =
     @tailrec
+    @nowarn
     def loop(wire: Seq[(Char, Int)], pos: Pos, acc: Int): Int =
       if pos == target then
         acc

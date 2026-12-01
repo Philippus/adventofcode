@@ -1,6 +1,6 @@
 package adventofcode2019
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -9,6 +9,7 @@ object Day12:
     def energy: Int = (x.abs + y.abs + z.abs) * (velX.abs + velY.abs + velZ.abs)
 
   @tailrec
+  @nowarn
   def calculateEnergy(moons: List[Moon], cycles: Int): Int =
     if cycles == 0 then
       moons.map(_.energy).sum
@@ -37,6 +38,7 @@ object Day12:
       calculateEnergy(updatedMoons, cycles - 1)
 
   @tailrec
+  @nowarn
   def findCyclesOfMoons(
       moons: List[Moon],
       cycles: Int,
@@ -86,6 +88,7 @@ object Day12:
 
     a * (b / gdc(a, b))
 
+  @nowarn
   def parse(input: String): List[Moon] =
     input.split('\n').zipWithIndex.map:
       case (s"<x=${x}, y=${y}, z=${z}>", id) => Moon(id, x.toInt, y.toInt, z.toInt, 0, 0, 0)

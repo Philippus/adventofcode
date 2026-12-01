@@ -1,11 +1,12 @@
 package adventofcode2024
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
 object Day17:
   @tailrec
+  @nowarn
   def runProgram(
       program: Seq[Int],
       regA: Int,
@@ -54,6 +55,7 @@ object Day17:
           runProgram(program, regA, regB, value, iP + 2, out)
 
   @tailrec
+  @nowarn
   def runProgramBigInt(
       program: Seq[Int],
       regA: BigInt,

@@ -1,10 +1,11 @@
 package adventofcode2024
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
 object Day23:
+  @nowarn
   def interconnectedComputers(
       computers: List[String],
       connections: List[Set[String]],

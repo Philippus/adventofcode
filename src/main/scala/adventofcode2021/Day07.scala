@@ -20,5 +20,5 @@ object Day07:
 
   def importLines(): Seq[Long] =
     Using.resource(Source.fromResource("2021/day07input.txt")): source =>
-      source.getLines().toSeq.head.split(',').map(_.toLong)
+      source.getLines().toSeq.head.split(',').toIndexedSeq.map(_.toLong)
 end Day07

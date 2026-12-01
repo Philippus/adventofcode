@@ -1,6 +1,6 @@
 package adventofcode2024
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -11,6 +11,7 @@ object Day06:
 
   def countDistinctPositions(obstacles: Seq[Obstacle], guard: Guard, width: Int, height: Int): Int =
     @tailrec
+    @nowarn
     def loop(guard: Guard, acc: Set[(Int, Int)]): Int =
       if guard.x < 0 || guard.y < 0 || guard.x == width || guard.y == height then
         acc.size
@@ -40,6 +41,7 @@ object Day06:
 
   def causesLoop(obstacles: Seq[Obstacle], guard: Guard, width: Int, height: Int): Boolean =
     @tailrec
+    @nowarn
     def loop(guard: Guard, acc: Set[(Int, Int, Char)]): Boolean =
       if guard.x < 0 || guard.y < 0 || guard.x == width || guard.y == height then
         false

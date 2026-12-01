@@ -38,7 +38,7 @@ object Day07:
   def handleLine(line: String): Program =
     line match
       case s"$name ($weight) -> $programsAbove" =>
-        Program(name, weight.toInt, programsAbove.split(", ").map(_.trim))
+        Program(name, weight.toInt, programsAbove.split(", ").toIndexedSeq.map(_.trim))
       case s"$name ($weight)"                   =>
         Program(name, weight.toInt, Seq.empty)
 

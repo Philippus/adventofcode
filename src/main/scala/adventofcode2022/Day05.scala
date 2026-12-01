@@ -13,7 +13,7 @@ object Day05:
       stacks: Set[Stack],
       instructions: Seq[Instruction],
       crateMover9001: Boolean = false
-  ): Set[Stack] =
+  ): Set[Stack]                             =
     instructions match
       case Seq()               => stacks
       case instruction +: rest =>

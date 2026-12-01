@@ -40,5 +40,5 @@ object Day11:
   def importLines(): Seq[String] =
     Using.resource(Source.fromResource(s"2017/${this.getClass.getSimpleName.toLowerCase.replace("$", "")}input.txt")):
       source =>
-        source.getLines().next().split(',')
+        source.getLines().next().split(',').toIndexedSeq
 end Day11

@@ -79,20 +79,20 @@ object Day3:
 
   def readInputDocument: Int =
     val symbols = Using.resource(Source.fromResource("day3input.txt")): source =>
-      val lines   = source.getLines
+      val lines   = source.getLines()
       var y       = 0
       var symbols = Seq.empty[Pos]
       while (lines.hasNext)
-        symbols = symbols ++ findSymbols(lines.next, y)
+        symbols = symbols ++ findSymbols(lines.next(), y)
         y += 1
       symbols
 
     val numbers = Using.resource(Source.fromResource("day3input.txt")): source =>
-      val lines   = source.getLines
+      val lines   = source.getLines()
       var y       = 0
       var numbers = Seq.empty[Number]
       while (lines.hasNext)
-        numbers = numbers ++ findNumbers(lines.next, y)
+        numbers = numbers ++ findNumbers(lines.next(), y)
         y += 1
       numbers
 
@@ -100,20 +100,20 @@ object Day3:
 
   def readInputDocumentForGearRatios: Int =
     val gears = Using.resource(Source.fromResource("day3input.txt")): source =>
-      val lines = source.getLines
+      val lines = source.getLines()
       var y     = 0
       var gears = Seq.empty[Pos]
       while (lines.hasNext)
-        gears = gears ++ findGears(lines.next, y)
+        gears = gears ++ findGears(lines.next(), y)
         y += 1
       gears
 
     val numbers = Using.resource(Source.fromResource("day3input.txt")): source =>
-      val lines   = source.getLines
+      val lines   = source.getLines()
       var y       = 0
       var numbers = Seq.empty[Number]
       while (lines.hasNext)
-        numbers = numbers ++ findNumbers(lines.next, y)
+        numbers = numbers ++ findNumbers(lines.next(), y)
         y += 1
       numbers
 

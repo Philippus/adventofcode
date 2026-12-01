@@ -1,6 +1,6 @@
 package adventofcode2022
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
@@ -18,11 +18,12 @@ object Day21:
         case "-" => `-`
   end Operation
 
-  sealed trait Monkey(val id: String)
-  case class OpMonkey(override val id: String, lhs: Monkey, op: Operation, rhs: Monkey)   extends Monkey(id)
-  case class NumberMonkey(override val id: String, value: Long)                           extends Monkey(id)
-  case class UnknownMonkey(override val id: String)                                       extends Monkey(id)
-  case class RootMonkey(override val id: String, lhs: Monkey, op: Operation, rhs: Monkey) extends Monkey(id)
+  sealed trait Monkey:
+    val monkeyId: String
+  case class OpMonkey(monkeyId: String, lhs: Monkey, op: Operation, rhs: Monkey)   extends Monkey
+  case class NumberMonkey(monkeyId: String, value: Long)                           extends Monkey
+  case class UnknownMonkey(monkeyId: String)                                       extends Monkey
+  case class RootMonkey(monkeyId: String, lhs: Monkey, op: Operation, rhs: Monkey) extends Monkey
 
   object Monkey:
     def showEq(monkey: Monkey): String =
@@ -65,28 +66,28 @@ object Day21:
 
   def findRoot(monkeys: Vector[Monkey]): Long =
     def loop(monkeys: Vector[Monkey], loops: Int): Long =
-      monkeys.find(_.id == "root").flatMap(Monkey.evalMonkey).getOrElse:
+      monkeys.find(_.monkeyId == "root").flatMap(Monkey.evalMonkey).getOrElse:
         val newMonkeys = monkeys.map:
           case o @ OpMonkey(id, m1: UnknownMonkey, _, _)                =>
-            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m1.id) then
-              o.copy(lhs = monkeys.find(_.id == m1.id).get)
+            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m1.monkeyId) then
+              o.copy(lhs = monkeys.find(_.monkeyId == m1.monkeyId).get)
             else
               o
           case o @ OpMonkey(id, _, _, m2: UnknownMonkey)                =>
-            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m2.id) then
-              o.copy(rhs = monkeys.find(_.id == m2.id).get)
+            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m2.monkeyId) then
+              o.copy(rhs = monkeys.find(_.monkeyId == m2.monkeyId).get)
             else
               o
           case o @ OpMonkey(id, _: NumberMonkey, _, m2: NumberMonkey)   =>
             NumberMonkey(id, Monkey.evalMonkey(o).get)
           case o @ RootMonkey(id, m1: UnknownMonkey, _, _)              =>
-            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m1.id) then
-              o.copy(lhs = monkeys.find(_.id == m1.id).get)
+            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m1.monkeyId) then
+              o.copy(lhs = monkeys.find(_.monkeyId == m1.monkeyId).get)
             else
               o
           case o @ RootMonkey(id, _, _, m2: UnknownMonkey)              =>
-            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m2.id) then
-              o.copy(rhs = monkeys.find(_.id == m2.id).get)
+            if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m2.monkeyId) then
+              o.copy(rhs = monkeys.find(_.monkeyId == m2.monkeyId).get)
             else
               o
           case o @ RootMonkey(id, _: NumberMonkey, _, m2: NumberMonkey) =>
@@ -100,63 +101,65 @@ object Day21:
 
   def findHumn(monkeys: Vector[Monkey]): Long =
     @tailrec
+    @nowarn
     def loop2(monkeys: Vector[Monkey], monkey: NumberMonkey): Long =
       val nextMonkey =
-        monkeys.find(_.id == monkey.id).get match
+        monkeys.find(_.monkeyId == monkey.monkeyId).get match
           case o @ OpMonkey(id, m1: UnknownMonkey, op: Operation, m2: NumberMonkey) =>
             op match
               case Operation.`*` =>
-                NumberMonkey(m1.id, monkey.value / m2.value)
+                NumberMonkey(m1.monkeyId, monkey.value / m2.value)
               case Operation.`/` =>
-                NumberMonkey(m1.id, monkey.value * m2.value)
+                NumberMonkey(m1.monkeyId, monkey.value * m2.value)
               case Operation.`+` =>
-                NumberMonkey(m1.id, monkey.value - m2.value)
+                NumberMonkey(m1.monkeyId, monkey.value - m2.value)
               case Operation.`-` =>
-                NumberMonkey(m1.id, monkey.value + m2.value)
+                NumberMonkey(m1.monkeyId, monkey.value + m2.value)
           case o @ OpMonkey(id, m1: NumberMonkey, op, m2: UnknownMonkey)            =>
             op match
               case Operation.`*` =>
-                NumberMonkey(m2.id, monkey.value / m1.value)
+                NumberMonkey(m2.monkeyId, monkey.value / m1.value)
               case Operation.`/` =>
-                NumberMonkey(m2.id, monkey.value * m1.value)
+                NumberMonkey(m2.monkeyId, monkey.value * m1.value)
               case Operation.`+` =>
-                NumberMonkey(m2.id, monkey.value - m1.value)
+                NumberMonkey(m2.monkeyId, monkey.value - m1.value)
               case Operation.`-` =>
-                NumberMonkey(m2.id, m1.value - monkey.value) // 25 -x = 30 => 25 - 30 - x = 0 => 25 - 30 = x
-      if nextMonkey.id == "humn" then
+                NumberMonkey(m2.monkeyId, m1.value - monkey.value) // 25 -x = 30 => 25 - 30 - x = 0 => 25 - 30 = x
+      if nextMonkey.monkeyId == "humn" then
         nextMonkey.value
       else
         loop2(monkeys, nextMonkey)
 
     def loop(monkeys: Vector[Monkey]): Long =
-      monkeys.find(_.id == "humn").flatMap(Monkey.evalMonkey).getOrElse:
+      monkeys.find(_.monkeyId == "humn").flatMap(Monkey.evalMonkey).getOrElse:
         val newMonkeys = monkeys.map:
           case o @ OpMonkey(id, m1: UnknownMonkey, _, _)
-              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m1.id) =>
-            o.copy(lhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.id == m1.id).get)
+              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m1.monkeyId) =>
+            o.copy(lhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.monkeyId == m1.monkeyId).get)
           case o @ OpMonkey(id, _, _, m2: UnknownMonkey)
-              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m2.id) =>
-            o.copy(rhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.id == m2.id).get)
+              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m2.monkeyId) =>
+            o.copy(rhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.monkeyId == m2.monkeyId).get)
           case o @ OpMonkey(id, _: NumberMonkey, _, m2: NumberMonkey) =>
             NumberMonkey(id, Monkey.evalMonkey(o).get)
           case o @ RootMonkey(id, m1: UnknownMonkey, _, _)
-              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m1.id) =>
-            o.copy(lhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.id == m1.id).get)
+              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m1.monkeyId) =>
+            o.copy(lhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.monkeyId == m1.monkeyId).get)
           case o @ RootMonkey(id, _, _, m2: UnknownMonkey)
-              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.id == m2.id) =>
-            o.copy(rhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.id == m2.id).get)
+              if monkeys.filter(_.isInstanceOf[NumberMonkey]).exists(_.monkeyId == m2.monkeyId) =>
+            o.copy(rhs = monkeys.filter(_.isInstanceOf[NumberMonkey]).find(_.monkeyId == m2.monkeyId).get)
           case m                                                      =>
             m
         if newMonkeys == monkeys then
-          val rootValueMonkey = monkeys.find(_.id == "root").get match
+          @nowarn
+          val rootValueMonkey = monkeys.find(_.monkeyId == "root").get match
             case o @ RootMonkey(id, m1: UnknownMonkey, _, m2: NumberMonkey) =>
-              NumberMonkey(m1.id, m2.value)
+              NumberMonkey(m1.monkeyId, m2.value)
             case o @ RootMonkey(id, m1: NumberMonkey, _, m2: UnknownMonkey) =>
-              NumberMonkey(m2.id, m1.value)
+              NumberMonkey(m2.monkeyId, m1.value)
           loop2(newMonkeys, rootValueMonkey)
         else
           loop(newMonkeys)
-    loop(monkeys.filterNot(_.id == "humn") :+ UnknownMonkey("humn"))
+    loop(monkeys.filterNot(_.monkeyId == "humn") :+ UnknownMonkey("humn"))
 
   def handleLines(importLines: Vector[String]): Vector[Monkey] =
     importLines.map:

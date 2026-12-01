@@ -1,6 +1,6 @@
 package adventofcode2022
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.collection.mutable
 import scala.io.Source
 import scala.util.Using
@@ -47,10 +47,14 @@ object Day11:
         loop(round + 1)
     loop(1)
 
+  @nowarn
   def handleLines(lines: List[List[String]]): Map[Monkey, Seq[Long]] =
     lines.map:
-      case s"Monkey $id:" :: s"Starting items: $items" :: s"Operation: new = $operation" :: s"Test: divisible by $divisibleBy" :: s"If true: throw to monkey $ifTrue" :: s"If false: throw to monkey $ifFalse" :: _ =>
-        Monkey(id.toInt, operation, divisibleBy.toInt, ifTrue.toInt, ifFalse.toInt) -> items.split(", ").map(_.toLong).toSeq
+      case s"Monkey $id:" :: s"Starting items: $items" :: s"Operation: new = $operation" ::
+          s"Test: divisible by $divisibleBy" :: s"If true: throw to monkey $ifTrue" ::
+          s"If false: throw to monkey $ifFalse" :: _ =>
+        Monkey(id.toInt, operation, divisibleBy.toInt, ifTrue.toInt, ifFalse.toInt) ->
+          items.split(", ").map(_.toLong).toSeq
     .toMap
 
   def importLines(): List[List[String]] =

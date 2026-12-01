@@ -45,7 +45,8 @@ object Day12:
     val flippedRotatedOnce   = placePresentOnRegion(present.flip.rotate, region)
     val flippedRotatedTwice  = placePresentOnRegion(present.flip.rotate.rotate, region)
     val flippedRotatedThrice = placePresentOnRegion(present.flip.rotate.rotate.rotate, region)
-    (basic ++ rotatedOnce ++ rotatedTwice ++ rotatedThrice ++ flipped ++ flippedRotatedOnce ++ flippedRotatedTwice ++ flippedRotatedThrice).distinct
+    (basic ++ rotatedOnce ++ rotatedTwice ++ rotatedThrice ++ flipped ++ flippedRotatedOnce ++ flippedRotatedTwice ++
+      flippedRotatedThrice).distinct
 
   def waysInQueue(wayss: List[List[List[Pos]]]): Boolean =
     def reduceWays(ways1: List[List[Pos]], ways2: List[List[Pos]]): List[List[Pos]] =

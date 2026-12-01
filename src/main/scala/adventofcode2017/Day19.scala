@@ -1,9 +1,8 @@
 package adventofcode2017
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
-
 import adventofcode2024.Day16.Direction.*
 
 object Day19:
@@ -21,6 +20,7 @@ object Day19:
       .get
 
     @tailrec
+    @nowarn
     def loop(currentPos: Pos, letters: String, steps: Int, dir: Char): (String, Int) =
       (dir, map.getOrElse(currentPos, ' ')) match
         case (_, ' ')         =>

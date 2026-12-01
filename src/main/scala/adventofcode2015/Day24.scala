@@ -7,7 +7,7 @@ object Day24:
   def determineMinimumCombinations(packages: Seq[BigInt]): BigInt =
     val weight = packages.sum / 3
     (for
-      combination     <-
+      combination <-
         packages.combinations(14).filter(_.sum == weight) // determined that the biggest group contains 14 packages
       j               <- 1 to 14
       combinationTwo  <- packages.diff(combination).combinations(j).filter(_.sum == weight)
@@ -20,7 +20,7 @@ object Day24:
   def determineMinimumCombinationsForPartTwo(packages: Seq[BigInt]): BigInt =
     val weight = packages.sum / 4
     (for
-      combination      <-
+      combination <-
         packages.combinations(13).filter(_.sum == weight) // determined that the biggest group contains 13 packages
       j                <- 1 to 13
       combinationTwo   <- packages.diff(combination).combinations(j).filter(_.sum == weight)

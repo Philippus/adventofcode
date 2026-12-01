@@ -39,7 +39,7 @@ object Day09:
     val grid = createGrid(points.minBy(_.x).x, points.maxBy(_.x).x, points.minBy(_.y).y, points.maxBy(_.y).y)
     grid.map:
       case (x, y) => (if x == points.minBy(_.x).x then "\n" else "") :+
-          (if (x, y) == (0,0) then 's' else if points.exists(p => p.x == x && p.y == y) then '#' else '.')
+          (if (x, y) == (0, 0) then 's' else if points.exists(p => p.x == x && p.y == y) then '#' else '.')
     .mkString
 
   def simulateMotions(motions: List[String], knots: Int = 2, draw: Boolean = false): Int =

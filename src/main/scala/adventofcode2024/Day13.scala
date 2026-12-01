@@ -1,5 +1,6 @@
 package adventofcode2024
 
+import scala.annotation.nowarn
 import scala.io.Source
 import scala.util.Using
 
@@ -26,6 +27,7 @@ object Day13:
     if a % 1 == 0 && b % 1 == 0 then Some(a * 3 + b)
     else None
 
+  @nowarn
   def toClawMachines(lines: List[String], diff: Long = 0): ClawMachine =
     lines match
       case s"Button A: X+$ax, Y+$ay" :: s"Button B: X+$bx, Y+$by" :: s"Prize: X=$px, Y=$py" :: _ =>

@@ -30,7 +30,7 @@ object Day5:
 
   def readInputDocumentPart1: Long =
     Using.resource(Source.fromResource("day5input.txt")): source =>
-      val lines                      = source.getLines.toSeq
+      val lines                      = source.getLines().toSeq
       val seeds                      = lines.head match
         case s"seeds: $s" => s.trim.split("\\s+").map(_.toLong)
       val (_, seedToSoil)            = lines.splitAt(lines.indexOf("seed-to-soil map:"))
@@ -64,7 +64,7 @@ object Day5:
 
   def readInputDocumentPart2: Long =
     Using.resource(Source.fromResource("day5input.txt")): source =>
-      val lines                      = source.getLines.toSeq
+      val lines                      = source.getLines().toSeq
       val seeds                      = lines.head match
         case s"seeds: $s" => s.trim.split("\\s+").map(_.toLong)
       val (_, seedToSoil)            = lines.splitAt(lines.indexOf("seed-to-soil map:"))

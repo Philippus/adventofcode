@@ -20,7 +20,7 @@ class Day5Suite extends FunSuite:
   test("part 1 works for the sample input"):
     def readInputDocument: Long =
       Using.resource(Source.fromResource("day5sampleinput.txt")): source =>
-        val lines = source.getLines.toSeq
+        val lines = source.getLines().toSeq
         val seeds = lines.head match
           case s"seeds: $s" => s.trim.split("\\s+").map(_.toLong)
 
@@ -57,7 +57,7 @@ class Day5Suite extends FunSuite:
   test("part 2 works for the sample input"):
     def readInputDocument: Long =
       Using.resource(Source.fromResource("day5sampleinput.txt")): source =>
-        val lines                      = source.getLines.toSeq
+        val lines                      = source.getLines().toSeq
         val seeds                      = lines.head match
           case s"seeds: $s" => s.trim.split("\\s+")
         val (_, seedToSoil)            = lines.splitAt(lines.indexOf("seed-to-soil map:"))

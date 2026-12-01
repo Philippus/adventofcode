@@ -24,7 +24,7 @@ class Day20Suite extends FunSuite:
         Particle(Position(3, 0, 0), Velocity(-1, 0, 0), Acceleration(0, 0, 0))
       )
     assertEquals(particlesLeftAfterCollisionsAreResolved(particles), 1)
-  
+
   test("determines particle in the long term closest to position <0,0,0> for the input"):
     val particles = handleLines(importLines())
     assertEquals(particlesLeftAfterCollisionsAreResolved(particles), 404)

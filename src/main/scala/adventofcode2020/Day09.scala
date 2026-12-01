@@ -1,10 +1,11 @@
 package adventofcode2020
 
-import scala.annotation.tailrec
+import scala.annotation.{nowarn, tailrec}
 import scala.io.Source
 import scala.util.Using
 
 object Day09:
+  @nowarn
   def findFirstWrongNumber(numbers: List[Long], preamble: Int): Long =
     numbers.sliding(preamble + 1).collectFirst:
       case window

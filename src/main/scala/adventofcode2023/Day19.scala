@@ -47,7 +47,7 @@ object Day19:
 
     def handleRulesString(s: String): (Seq[Rule], String) =
       val a     = s.split(',')
-      val rules = a.init.map(handleRuleString)
+      val rules = a.init.map(handleRuleString).toIndexedSeq
       (rules, a.last)
 
     s match

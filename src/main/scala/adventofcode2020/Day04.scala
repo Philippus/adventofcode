@@ -40,7 +40,7 @@ object Day04:
     byr && iyr && eyr && hgt && hcl && ecl && pid
 
   def splitIntoPassports(s: String): Seq[String] =
-    s.split("\n\n").map(_.split("\n").mkString(" "))
+    s.split("\n\n").toIndexedSeq.map(_.split("\n").toIndexedSeq.mkString(" "))
   def readInputFile(): String                    =
     Using.resource(Source.fromResource("2020/day04input.txt")): source =>
       source.mkString

@@ -24,7 +24,7 @@ object Day20:
       line.split('-') match
         case Array(lo, hi) => Interval[Long](lo.toLong, hi.toLong + 1L).get
     .sortBy(_.`-`)
-    val mergedIntervals                 = intervals.foldLeft(Seq.empty[Interval[Long]]) {
+    val mergedIntervals                = intervals.foldLeft(Seq.empty[Interval[Long]]) {
       case (Seq(), j) => Seq(j)
       case (s, j)     => s.last.findRelation(j) match
           case `<` | `>` => s :+ j

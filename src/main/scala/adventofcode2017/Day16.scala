@@ -50,5 +50,5 @@ object Day16:
 
   def readInputFile(): Seq[String] =
     Using.resource(Source.fromResource("2017/day16input.txt")):
-      _.getLines().toSeq.head.split(',')
+      _.getLines().toSeq.head.split(',').toIndexedSeq
 end Day16

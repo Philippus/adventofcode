@@ -3,7 +3,8 @@ package adventofcode2017
 import org.apache.pekko.actor.PoisonPill
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.actor.typed.{ActorRef, Behavior}
-import scala.annotation.tailrec
+
+import scala.annotation.{nowarn, tailrec}
 import scala.collection.mutable
 import scala.concurrent.duration.*
 import scala.io.Source
@@ -69,6 +70,7 @@ object Day18:
         case _                                =>
           Behaviors.unhandled
 
+    @nowarn
     private def active(
         actorRef: ActorRef[Command],
         count: Long,
@@ -177,6 +179,7 @@ object Day18:
             replyTo ! HelloWorldMain.State("active", count, p)
             active(actorRef, count, currentPos, registers, queue)
 
+    @nowarn
     private def waiting(
         actorRef: ActorRef[Command],
         count: Long,
@@ -193,6 +196,7 @@ object Day18:
             replyTo ! HelloWorldMain.State("waiting", count, p)
             waiting(actorRef, count, currentPos, registers, queue)
 
+    @nowarn
     private def finished(count: Long): Behavior[Command] =
       Behaviors.receive: (context, message) =>
         (context, message) match

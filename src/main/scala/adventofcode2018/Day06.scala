@@ -26,14 +26,13 @@ object Day06:
 
   def sizeOfRegion(coordinates: Vector[Pos], safeDistance: Int): Int =
     (for
-      x <- coordinates.minBy(_.x).x to coordinates.maxBy(_.x).x
-      y <- coordinates.minBy(_.y).y to coordinates.maxBy(_.y).y
+      x            <- coordinates.minBy(_.x).x to coordinates.maxBy(_.x).x
+      y            <- coordinates.minBy(_.y).y to coordinates.maxBy(_.y).y
       totalDistance = coordinates.map: coordinate =>
-        math.abs(x - coordinate.x) + math.abs(y - coordinate.y)
-      .sum
+                        math.abs(x - coordinate.x) + math.abs(y - coordinate.y)
+                      .sum
       if totalDistance < safeDistance
-    yield
-      Pos(x, y)).length
+    yield Pos(x, y)).length
 
   def handleLines(lines: Seq[String]): Vector[Pos] =
     lines.map:
